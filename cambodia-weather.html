@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KhmerSky — Cambodia Weather</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <img src="https://cdn-icons-png.flaticon.com/512/1116/1116453.png" alt="logo" style="width:28px;filter:drop-shadow(0 0 2px rgba(0,0,0,0.5));"/>
+    </div>
+    <div>
+      <div class="nav-logo-text">KhmerSky</div>
+      <div class="nav-logo-sub">CAMBODIA WEATHER</div>
+    </div>
+  </div>
+  <div class="nav-center">
+    <div class="nav-location" id="navLocation"><span>📍</span><span id="navCity">Phnom Penh</span><span style="color:var(--t3)">• Cambodia 🇰🇭</span></div>
+  </div>
+  <div class="nav-right">
+    <div class="tz-badge"><img src="https://flagcdn.com/w40/kh.png" class="img-kh"></div>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- SEARCH -->
+  <div class="search-wrap" style="margin-bottom:16px;">
+    <div class="search-box" id="searchBox">
+      <span style="font-size:18px">🔍</span>
+      <input class="search-input" id="searchInput" placeholder="Search Cambodia province or city…" autocomplete="off"/>
+      <button class="clear-btn hidden" id="clearBtn">✕</button>
+    </div>
+    <div class="dropdown hidden" id="dropdown">
+      <div class="dropdown-header" id="dropdownHeader">25 CAMBODIAN PROVINCES</div>
+      <div id="dropdownList"></div>
+    </div>
+  </div>
+
+  <!-- QUICK PICKS -->
+  <div class="quick-picks" id="quickPicks"></div>
+
+  <!-- LOADER -->
+  <div class="loader-wrap" id="loader">
+    <div class="spinner"></div>
+    <div>Fetching weather for Cambodia…</div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-card hidden" id="errorCard">
+    <div style="font-size:32px;margin-bottom:10px">⚠️</div>
+    <div style="font-size:17px;font-weight:600;margin-bottom:6px" id="errorTitle">Could not load weather</div>
+    <div style="font-size:13px;opacity:.8" id="errorMsg"></div>
+    <button onclick="loadWeather()" style="margin-top:16px;padding:10px 22px;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:14px;font-weight:600;">Try Again</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="content" class="hidden">
+
+    <!-- HERO -->
+    <div class="hero-card" id="heroCard">
+      <div class="weather-particles" id="particles"></div>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-location" id="heroLocation"></div>
+          <div class="nav-time" id="navTime"></div>
+          <div class="hero-temp">
+            <span class="hero-temp-num" id="heroTemp">--</span>
+            <span class="hero-temp-unit">°C</span>
+          </div>
+          <div class="hero-desc" id="heroDesc"></div>
+          <div class="hero-sub" id="heroSub"></div>
+        </div>
+        <div class="hero-right">
+          <img class="hero-icon" id="heroIcon" src="" alt="weather"/>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- 5-DAY FORECAST -->
+    <div class="section-label">5-DAY FORECAST</div>
+    <div class="forecast-row" id="forecastRow"></div>
+
+    <!-- WIND -->
+    <div class="bottom-grid">
+      <div class="info-card" id="windCard">
+        <div class="section-label">WIND</div>
+        <div class="compass-wrap">
+          <div class="compass" id="compass">
+            <div class="compass-n">N</div>
+            <div class="compass-arrow" id="compassArrow" style="height:28px;top:6px;left:calc(50% - 2px);"></div>
+            <div style="position:absolute;bottom:4px;font-size:9px;color:var(--t3)">S</div>
+            <div style="position:absolute;left:4px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--t3)">W</div>
+            <div style="position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--t3)">E</div>
+          </div>
+        </div>
+        <div id="windDetails" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:4px"></div>
+      </div>
+    </div>
+
+    <!-- AIR QUALITY / EXTRA ROW -->
+    <div class="stats-row" id="extraRow"></div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<script src="main.js"></script>
+
+</body>
+</html>
